@@ -1,7 +1,7 @@
 # Non-RAN IP traffic scenarios
 
 External self-contained source:
-`/home/tarnished/Projects/ran-ai-lab/examples/scenarios/ip-network-attacks.cc`.
+`examples/scenarios/ip-network-attacks.cc`.
 It uses ns-3 sockets only. No RAN/RIC, RF neural model or real host traffic is
 involved. `run_scenario` preserves the exact source and builds only this `.cc`;
 no SDK rebuild is required. C++17 and a compatible built ns-3.38+ are required.
@@ -58,8 +58,8 @@ controls, not independent test sets. Multiple independent groups are required.
 
 ```bash
 python3 lab.py run_scenario \
-  --scenario /home/tarnished/Projects/ran-ai-lab/examples/scenarios/ip-network-attacks.cc \
-  --ns3 /home/tarnished/Projects/ns-o-ran-ns3-mmwave \
+  --scenario examples/scenarios/ip-network-attacks.cc \
+  --ns3 ../ns-o-ran-ns3-mmwave \
   --output results/ip-mixed-v2-41 \
   -- --attack=mixed --simTime=180 --warmup=5 --episodes=6 \
   --clients=24 --attackers=12 --servers=4 \
@@ -82,7 +82,7 @@ After the earlier RF launcher has copied the current runtime to
 `/tmp/ran-ai-rf-container-01`, these commands reuse its standalone runner:
 
 ```bash
-docker cp /home/tarnished/Projects/ran-ai-lab/examples/scenarios/ip-network-attacks.cc \
+docker cp examples/scenarios/ip-network-attacks.cc \
   ran-lab:/tmp/ip-network-attacks.cc
 docker exec ran-lab python3 /tmp/ran-ai-rf-container-01/lab.py run_scenario \
   --scenario /tmp/ip-network-attacks.cc --ns3 /work/ns-o-ran-ns3-mmwave \

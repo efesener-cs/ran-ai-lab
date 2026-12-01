@@ -8,7 +8,7 @@ scope, not evidence that a new RAN closed-loop dataset has been collected.
 
 Read-only host/container inspection found:
 
-- Native SDK: `/home/tarnished/Projects/ns-o-ran-ns3-mmwave` (ns-3.38).
+- Native SDK: `../ns-o-ran-ns3-mmwave` (ns-3.38).
 - Live candidate SDK: `/home/tarnished/Projects/ns-O-RAN-flexric/mmwave-LENA-oran`
   (ns-3.42, mmWave/LTE and O-RAN libraries).
 - FlexRIC KPM v3 plugin under `flexric-duranta/build/src/sm/kpm_sm/kpm_sm_v03.00/`.

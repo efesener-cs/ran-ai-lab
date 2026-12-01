@@ -31,3 +31,5 @@ exports/
 
 # Generated local CSV releases and model evidence.
 /deliverables/
+
+/historical-storage/

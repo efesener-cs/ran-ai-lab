@@ -2,7 +2,11 @@
 
 A CSV-based lab for testing whether bounded SINR telemetry manipulation changes forecasts, cell-selection decisions, and simulated application traffic.
 
-`main` runs directly on Linux. This optional `feat/docker-support` branch adds dependency images and a prepared-container launcher. It retains CSV collection without database imports or automatic EDA/statistics. See [container setup](docs/CONTAINERS.md).
+The default local workspace runs through Docker. The dependency images and prepared-container launcher are documented below. It retains CSV collection without database imports or automatic EDA/statistics. See [container setup](docs/CONTAINERS.md).
+
+## Local data and results
+
+The local [Parquet data card](deliverables/ran-ai-data-v4-curated/README.md) covers the curated tables and the synchronized 5G, E2 monitoring, and ISAC supplements. The manuscript, source bundle, and reproducible 100 ms UDP baseline are documented in `$HOME/Projects/network/ran-ai-paper/README.md`. The [build and source record](docs/PROVENANCE.md#build-and-evidence-by-mode) maps each mode to its source revisions, build settings, and output evidence.
 
 ## Run all requested RF/IP benchmarks
 

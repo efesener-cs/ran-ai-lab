@@ -1,0 +1,16 @@
+name: ran-ai-lab
+services:
+  lab:
+    image: "${RAN_LAB_IMAGE:-ran-ai-lab:workspace}"
+    pull_policy: never
+    build: ./work/ran-ai-lab/docker/workspace
+    container_name: ran-lab
+    init: true
+    working_dir: /work/ran-ai-lab
+    command: ["sleep", "infinity"]
+    volumes:
+      - type: bind
+        source: ./work
+        target: /work
+        bind:
+          create_host_path: false

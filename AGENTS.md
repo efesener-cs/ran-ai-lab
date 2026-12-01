@@ -13,7 +13,7 @@
 ## Protect active experiments
 - If the user has not stated whether an experiment is active in the current session, ask before changing source files, switching branches, or running checks that could affect experiments. Do not infer experiment status from old campaign paths or previous sessions. Once the user states the status, use it unless they report a change.
 - Campaigns hash the maintained package sources, tests, scenario, and execution configuration before each suite. Even adding a test can abort an active campaign.
-- Use `/home/tarnished/Projects/ran-ai-lab` as the shared workspace. Do not create external worktrees or working copies unless the user explicitly requests them. If an experiment is active, ask the user how to proceed before changing its source files or checkout.
+- Use the current RAN AI Lab repository root as the shared workspace. Do not create external worktrees or working copies unless the user explicitly requests them. If an experiment is active, ask the user how to proceed before changing its source files or checkout.
 - Do not start Docker/ns-3 integration runs, rebuild shared binaries, or kill processes as part of routine checks while an experiment runs.
 - Preserve models, training/validation/test provenance, referenced runs, successful baselines, and all campaign attempts. Inspect references before removing results. Restrict cleanup to explicitly identified obsolete failures and record paths/reasons outside results.
 

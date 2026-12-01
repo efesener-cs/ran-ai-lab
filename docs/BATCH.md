@@ -3,7 +3,7 @@
 From any directory, run the project script:
 
 ```bash
-bash /home/tarnished/Projects/ran-ai-lab/run-all-scenarios.sh
+bash ./run-all-scenarios.sh
 ```
 
 No manual source paths, `docker cp`, runtime folders or result names are needed.

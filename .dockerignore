@@ -24,3 +24,5 @@ ran-ai-live
 **/*.pem
 **/*.key
 database/import_*.sql
+
+historical-storage

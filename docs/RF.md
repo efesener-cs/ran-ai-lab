@@ -6,7 +6,7 @@ network topology, connect a RIC, transmit RF or measure application traffic.
 Do not combine these numbers with the SINR forecasting/QoS experiments.
 
 The external self-contained C++ generator supplied for this experiment is at
-`/home/tarnished/Projects/ran-ai-lab/examples/scenarios/rf-ai-frames.cc`. Keep it alongside
+`examples/scenarios/rf-ai-frames.cc`. Keep it alongside
 shared project inputs. There is no implicit scenario or source fallback.
 Only standard C++17 and NumPy are required; the existing container provides them.
 The generator is an analytical RF program, not a replacement for an E2 scenario.
@@ -101,9 +101,8 @@ propagation/synchronization model, ADC clipping or hardware validation.
 From the host checkout on `feat/docker-support`, after stopping active campaigns:
 
 ```bash
-cd /home/tarnished/Projects/ran-ai-lab
 python3 lab.py run_docker --runner rf --container ran-lab \
-  --scenario /home/tarnished/Projects/ran-ai-lab/examples/scenarios/rf-ai-frames.cc \
+  --scenario examples/scenarios/rf-ai-frames.cc \
   --output results/rf-container-v2-01 \
   --train-samples 2400 --eval-samples 600 --length 128 \
   --seeds 11 23 37 --snr-db 10 --rf-profile diverse \
@@ -131,7 +130,7 @@ For an ordinary host run, replace the first command with:
 
 ```bash
 python3 lab.py run_rf \
-  --scenario /home/tarnished/Projects/ran-ai-lab/examples/scenarios/rf-ai-frames.cc \
+  --scenario examples/scenarios/rf-ai-frames.cc \
   --output results/rf-host-01
 python3 lab.py check_rf results/rf-host-01
 ```
