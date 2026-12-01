@@ -5,6 +5,7 @@
 host-build/
 validation/
 results/
+/results
 ran-ai-offline
 ran-ai-live
 *.o
@@ -19,6 +20,7 @@ report.md
 reports/
 result/
 exports/
+/exports
 *.log
 *.pcap
 *.pcapng
@@ -26,3 +28,6 @@ exports/
 /docs/STEP_[1-5].md
 /docs/POSTGRES_GRAFANA.md
 /examples/sample_application.csv
+
+# Generated local CSV releases and model evidence.
+/deliverables/

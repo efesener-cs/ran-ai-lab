@@ -2,7 +2,19 @@
 
 A CSV-based lab for testing whether bounded SINR telemetry manipulation changes forecasts, cell-selection decisions, and simulated application traffic.
 
-`main` runs directly on Linux. It contains no Docker packaging, database imports, plotting, or automatic EDA/statistics pipeline. Optional Docker tooling is preserved separately on `feat/docker-support`.
+`main` runs directly on Linux. This optional `feat/docker-support` branch adds dependency images and a prepared-container launcher. It retains CSV collection without database imports or automatic EDA/statistics. See [container setup](docs/CONTAINERS.md).
+
+## Run all requested RF/IP benchmarks
+
+```bash
+bash run-all-scenarios.sh
+```
+
+Uses the existing `ran-lab` container and tracked opt-in inputs in
+`examples/scenarios/`, chooses a fresh result directory, runs every RF/IP mode,
+checks evidence and exports labeled detector tables. No manual input copying or
+old-result deletion is needed. See [batch execution](docs/BATCH.md) for SDK
+selection, logs, scope and host/quick options.
 
 ## Supply a scenario
 
@@ -78,5 +90,12 @@ For a first run, follow [the host usage guide](docs/RUNNING.md): environment set
 - [CSV outputs and field meanings](docs/DATASET.md)
 - [Experiment protocol](docs/EVALUATION.md)
 - [Related work](docs/RESEARCH.md)
+- [Run all provided scenarios](docs/BATCH.md)
+- [RF sensing, AMC and channel-estimation attacks](docs/RF.md)
+- [Non-RAN IP traffic attacks and detection labels](docs/IP_ATTACKS.md)
 - [Dependency provenance](docs/PROVENANCE.md)
 - [Attribution](NOTICE.md)
+
+## Optional prepared-container launcher
+
+`python3 lab.py run_docker --container flexric --scenario /path/to/compatible.cc --output results/docker-run` copies the maintained runtime into an existing container and retrieves outputs. `run_live` always supervises processes in its current Linux environment, including when called inside a dependency image.
